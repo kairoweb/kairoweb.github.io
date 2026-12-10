@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIRO WEB — Shopify Developer</title>
+<meta name="claude:search" content="Bilingual Arabic and English portfolio website for KAIRO WEB, a Shopify development studio. Visitors scroll through animated sections: a hero with a 3D store showcase, brand stats, ten real Shopify store projects with screenshots, services, process and contact links. Clean off-white layout in black, white and lime with smooth scroll animations.">
+<meta name="description" content="KAIRO WEB — مطور Shopify اشتغل مع أكتر من 60 براند في مصر والخليج وأسواق أجنبية.">
+<link rel="preload" as="image" href="covers/eunoia.webp" imagesrcset="covers/eunoia-640.webp 640w, covers/eunoia.webp 1217w" imagesizes="(max-width:760px) 92vw, 62vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: senior studio — calm, exact, confident; little text, big work.
+   IDEA: a gallery walk-through; the stores are the exhibits and scrolling moves you through them.
+   PICTURE: a 3D showcase of three real storefronts that flattens and opens as you scroll.
+   COLOUR and TYPE: KAIRO identity — off-white, black, lime #b6f21c used sparingly; Montserrat + Inter (Latin), Alexandria + IBM Plex Arabic (Arabic).
+   LAYOUT: hero, showcase, numbers, brand ticker, work grid, services, process, black contact band. */
+:root{color-scheme:light;--bg:#f7f7f4;--soft:#efeee9;--line:#e3e2dc;--ink:#0b0b0b;--mute:#6b6b65;--lime:#b6f21c;--h:"Montserrat","Alexandria",sans-serif;--b:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+html:not(.en){--h:"Alexandria","Montserrat",sans-serif;--b:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.08;text-wrap:balance;font-weight:700;letter-spacing:-.02em}
+html:not(.en) h1,html:not(.en) h2,html:not(.en) h3{letter-spacing:0;line-height:1.25}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,10vw,140px) 0}
+html.en .ar,html:not(.en) .en{display:none!important}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--b);color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15px var(--b);text-decoration:none;border:1px solid var(--ink);transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px)}.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.mark .w{fill:currentColor}.mark .g{fill:var(--lime)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* ===== GLASS MODE (remove this block + .orbs div to go back to solid) ===== */
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.orbs i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:46vw;height:46vw;background:#d6f58a;top:-12vw;inset-inline-end:-10vw}
+.orbs i:nth-child(2){width:38vw;height:38vw;background:#d9dcd3;bottom:-10vw;inset-inline-start:-8vw;animation-duration:28s}
+.orbs i:nth-child(3){width:28vw;height:28vw;background:#eefcc8;top:40%;inset-inline-start:30%;animation-duration:34s;opacity:.3}
+@keyframes drift{to{transform:translate(6vw,8vh) scale(1.15)}}
+@media(max-width:700px){.orbs i{filter:blur(50px)}.orbs i:nth-child(1){width:90vw;height:90vw}.orbs i:nth-child(2){width:80vw;height:80vw}.orbs i:nth-child(3){width:60vw;height:60vw}}
+body{background:transparent}
+:root{--gl:rgba(255,255,255,.52);--glb:rgba(255,255,255,.75);--gls:0 8px 32px -12px rgba(11,11,11,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+.gl,nav .wrap,.why>div:not(.big),.steps div,.svc>div,.st .dot,.fab .bub,.lang,.btn:not(.pri){background:var(--gl)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--glb)!important;box-shadow:var(--gls)}
+/* floating glass nav */
+nav,nav.on{background:transparent!important;border:0!important;backdrop-filter:none!important;padding-top:12px}
+nav .wrap{max-width:1180px;border-radius:999px;min-height:64px;padding:0 10px 0 22px;padding-inline:22px 10px}
+nav .wrap{position:relative}
+@media(max-width:820px){nav{padding:8px 10px 0}nav .wrap{border-radius:26px;padding:8px 14px 0}.links a{background:rgba(255,255,255,.45)!important;border-color:rgba(255,255,255,.7)!important}.links a.act{background:var(--ink)!important;border-color:var(--ink)!important}}
+#services{background:transparent!important}
+.svc{border-top:0!important;gap:14px}.svc>div{border-radius:22px;padding:28px!important}
+.sc-in{background:#fff!important;border:1px solid var(--line)!important}
+.sc.dk .sc-in{background:#0e0e0e!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+.why .big{background:rgba(11,11,11,.82)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1)!important}
+.st.on .dot{background:var(--lime)!important;border-color:var(--lime)!important}
+.frame .bar{background:rgba(241,240,236,.85)}
+.nums{border-top-color:rgba(11,11,11,.12)}.tick{border-color:rgba(11,11,11,.1)}
+.track span{color:rgba(11,11,11,.28)}
+/* contact: dark glass over a lime glow */
+.contact{position:relative;overflow:hidden;background:#0b0b0b}
+.contact::before{content:"";position:absolute;width:60vw;height:60vw;border-radius:50%;background:#b6f21c;filter:blur(120px);opacity:.14;top:-25vw;inset-inline-start:-15vw;pointer-events:none}
+.contact .wrap{position:relative}
+.ch a{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:rgba(255,255,255,.1)}
+.ch a:hover{background:rgba(255,255,255,.1)}
+.fab .bub{background:rgba(255,255,255,.7)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--gl:rgba(255,255,255,.92)}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;inset-inline:0;height:3px;background:var(--lime);transform-origin:left;transform:scaleX(0);z-index:50}
+html:not(.en) #prog{transform-origin:right}
+nav{position:fixed;top:0;inset-inline:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.on{background:rgba(247,247,244,.85);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;direction:ltr;line-height:1}
+.logo .mark{width:32px;height:27px}.logo b{font:800 20px "Montserrat";letter-spacing:.04em}
+.links{display:flex;gap:28px;margin-inline-start:auto}
+.links a{text-decoration:none;font-size:15px;color:var(--mute);transition:color .2s}.links a:hover{color:var(--ink)}
+.lang{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--b);cursor:pointer}
+.nav-cta{min-height:44px;padding:0 20px;font-size:14px}
+.links a{position:relative;padding:6px 0}
+.links a.act{color:var(--ink)}.links a.act::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--lime)}
+@media(max-width:820px){nav .wrap{flex-wrap:wrap;gap:0 12px;min-height:0;padding-top:10px}
+.lang{margin-inline-start:auto}.nav-cta{display:none}
+.links{order:3;width:100%;margin:0;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px;scroll-snap-type:x proximity}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--bg);scroll-snap-align:start;transition:background .25s,color .25s,border-color .25s}
+.links a.act{background:var(--ink);border-color:var(--ink);color:#fff}.links a.act::after{display:none}
+html{scroll-padding-top:130px}}
+/* sticky WhatsApp */
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:6px;direction:ltr;text-decoration:none}
+.fab .ic{width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .3s;position:relative}
+.fab .ic::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:ping 2.4s ease-out infinite;z-index:-1}
+@keyframes ping{0%{transform:scale(1);opacity:.4}80%,100%{transform:scale(1.5);opacity:0}}
+.fab:hover .ic{transform:scale(1.07)}
+.fab svg{width:24px;height:24px}
+.fab .bub{order:-1;background:#fff;color:var(--ink);font:600 11.5px/1.2 var(--b);padding:6px 10px;border-radius:10px 10px 3px 10px;box-shadow:0 10px 30px -10px rgba(11,11,11,.3);border:1px solid var(--line);white-space:nowrap;opacity:1;transform:none;transform-origin:right bottom;pointer-events:none}
+.fab.show .bub,.fab:hover .bub{opacity:1;transform:none}
+</style>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="prog"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="KAIRO Web Development"><svg class="mark" viewBox="0 0 260 222" aria-hidden="true"><path class="w" d="M0 4Q0 0 4 4L76 86V108L158 222H82Q76 222 72 216L2 116Q0 113 0 108Z"/><path class="g" d="M176 2H252Q260 2 255 9L196 92Q193 96 188 96H112Q105 96 109 89L168 6Q171 2 176 2Z"/><path class="w" d="M106 110H184Q189 110 192 114L258 214Q262 222 254 222H176Q171 222 168 218L102 118Q98 110 106 110Z"/></svg><b>KAIRO</b></a>
+  <div class="links">
+    <a href="#cro"><span class="ar">CRO</span><span class="en">CRO</span></a>
+    <a href="#work"><span class="ar">الأعمال</span><span class="en">Work</span></a>
+    <a href="#why"><span class="ar">ليه احنا</span><span class="en">Why us</span></a>
+    <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
+    <a href="#process"><span class="ar">طريقة الشغل</span><span class="en">Process</span></a>
+    <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+  </div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  <a class="btn pri nav-cta" href="#contact"><span class="ar">ابدأ مشروعك</span><span class="en">Start a project</span></a>
+</div></nav>
+<a class="fab wa" id="fab" href="https://wa.me/201012511553" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span><span class="bub"><span class="ar">كلمنا على واتساب</span><span class="en">Chat with us</span></span></a>
+
+<style>
+.hero{padding-top:clamp(120px,11vw,150px);text-align:center}
+@media(max-width:820px){.hero{padding-top:147px}}
+.hero h1{font-size:clamp(38px,4.8vw,68px);margin:18px auto 20px;max-width:20ch}
+html:not(.en) .hero h1{max-width:20ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.14em;background:var(--lime);z-index:-1;transform-origin:left;transform:scaleX(var(--u,1))}
+.hero p{font-size:clamp(16px,1.3vw,18px);color:var(--mute);max-width:36em;margin:0 auto 28px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+</style>
+<header class="wrap hero" id="top">
+  <span class="eyebrow h-in"><span class="ar">KAIRO WEB · تطوير Shopify و CRO</span><span class="en">KAIRO WEB · Shopify development &amp; CRO</span></span>
+  <h1>
+    <span class="ar"><span class="ln"><span>متاجر Shopify <em>بتبيع</em>،</span></span><span class="ln"><span>مش بس شكلها حلو.</span></span></span>
+    <span class="en"><span class="ln"><span>Shopify stores built to <em>sell</em>,</span></span><span class="ln"><span>not just to look good.</span></span></span>
+  </h1>
+  <p class="h-in"><span class="ar">احنا مش بس بنطوّر ثيمات. بنبني متاجر Shopify ونحسّن رحلة العميل كلها، من أول زيارة لحد ما يشتري ويرجع تاني.</span><span class="en">We don't just build themes. We build Shopify stores and optimise the whole customer journey, from the first visit to the order and the next one.</span></p>
+  <div class="ctas h-in">
+    <a class="btn pri wa" href="https://wa.me/201012511553" target="_blank" rel="noopener"><span class="ar">كلمني واتساب</span><span class="en">Message on WhatsApp</span></a>
+    <a class="btn" href="#work"><span class="ar">شوف الأعمال</span><span class="en">View work</span></a>
+  </div>
+</header>
+
+<style>
+.show{perspective:1600px;padding:clamp(56px,7vw,96px) max(4vw,16px) 0;overflow:hidden}
+.stage{position:relative;max-width:1180px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(18deg) scale(.88);transform-origin:50% 0}
+.frame{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(11,11,11,.45);direction:ltr}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#f1f0ec;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#dcdbd5}
+.bar span{margin-inline-start:10px;font:11px/1 "Inter",system-ui;color:#8a8a84}
+.frame .im{overflow:hidden;aspect-ratio:1217/584;background:#e9e8e3}
+.frame .im{background-size:cover;background-position:top}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:top;opacity:0;transition:opacity .5s}
+.frame img.ok{opacity:1}
+.stage .ghost{visibility:hidden;width:64%;margin:0 auto}
+.stage .f{position:absolute;top:0;left:18%;width:64%;transition:transform .9s cubic-bezier(.65,0,.25,1),filter .9s;will-change:transform}
+.stage .f .frame{box-shadow:0 40px 80px -30px rgba(11,11,11,.45)}
+@media(max-width:700px){.show{padding-top:72px}.stage .ghost,.stage .f{width:88%}.stage .f{left:6%}.stage .ghost{margin-top:40px}}
+</style>
+<section class="show" aria-label="Showcase"><div class="stage" id="stage"></div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums div{padding:34px 24px 0 0;padding-inline:0 24px}
+.nums b{display:block;font:700 clamp(40px,5vw,64px)/1 "Montserrat";letter-spacing:-.03em;direction:ltr;text-align:start}
+html:not(.en) .nums b{text-align:right}
+.nums b.txt{font-family:var(--h);font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:0;padding-top:8px}
+.nums div>span{display:block;margin-top:12px;color:var(--mute);font-size:15px}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="nums">
+    <div class="rv"><b><span class="cnt" data-n="60">60</span>+</b><span class="ar">براند اشتغلنا معاهم</span><span class="en">brands worked with</span></div>
+    <div class="rv"><b><span class="cnt" data-n="10">10</span>+</b><span class="ar">براند برا مصر</span><span class="en">brands outside Egypt</span></div>
+    <div class="rv"><b><span class="cnt" data-n="2">2</span>+</b><span class="ar">سنين على Shopify</span><span class="en">years on Shopify</span></div>
+    <div class="rv"><b class="txt"><span class="ar">مصر · الخليج · أسواق أجنبية</span><span class="en">Egypt · Gulf · International</span></b><span class="ar">الأسواق اللي اشتغلنا فيها</span><span class="en">markets served</span></div>
+  </div>
+</div></section>
+
+<style>
+.tick{margin-top:clamp(64px,8vw,110px);border-block:1px solid var(--line);overflow:hidden;direction:ltr;padding:22px 0}
+.track{display:flex;width:max-content;gap:56px;will-change:transform}
+.track span{font:600 clamp(22px,2.6vw,34px)/1 "Montserrat";white-space:nowrap;color:#b9b8b1;display:flex;align-items:center;gap:56px}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime)}
+</style>
+<div class="tick" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{font-size:clamp(34px,4.6vw,60px)}
+.head p{color:var(--mute);margin:0;max-width:26em}
+.stk{position:relative}
+.sc{position:sticky;top:calc(96px + var(--i)*14px);margin-bottom:8vh}
+.sc:last-child{margin-bottom:0}
+.s-l{--hg:min(80vh,700px)}.s-m{--hg:min(66vh,580px)}.s-s{--hg:min(52vh,460px)}
+.sc-in{min-height:var(--hg);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:clamp(20px,3.5vw,56px);align-items:center;padding:clamp(22px,3vw,44px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 -18px 50px -28px rgba(11,11,11,.28);overflow:hidden;transform:translateZ(0)}
+.sc.dk .sc-in{background:#0b0b0b;color:#fff;border-color:#1f1f1f}
+.sc.dk .sc-info p,.sc.dk .sc-info small{color:#a3a39d}.sc.dk .go i{background:#fff}
+.sc-info .no{display:block;font:600 13px "Inter";color:var(--mute);direction:ltr;text-align:start;margin-bottom:auto}
+html:not(.en) .sc-info .no{text-align:right}
+.sc-info{display:flex;flex-direction:column;gap:10px;height:100%;justify-content:space-between}
+.sc-info h3{font-size:clamp(28px,3.4vw,46px)}
+.sc-info small{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+.sc-info p{margin:16px 0 0;color:var(--mute);font-size:16px;max-width:28em}
+.sc-img{display:flex;align-items:center;height:100%;text-decoration:none}
+.sc-img .frame{width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+
+.sc-img .frame{transition:transform .4s}.sc-img:hover .frame{transform:translateY(-4px)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:600 15px var(--b);text-decoration:none}
+.go i{width:30px;height:2px;background:var(--ink);transition:width .3s,background .3s}
+.go:hover i{width:48px;background:var(--lime)!important}
+@media(max-width:760px){.sc{height:auto;top:calc(142px + var(--i)*10px);margin-bottom:5vh}.sc-in{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:18px;padding:16px 16px 22px}.sc-img{order:-1;height:auto}.sc-info{height:auto}.sc-info .no{margin-bottom:0}.sc-info h3{font-size:28px}.sc-info p{margin-top:8px;font-size:15px}.go{margin-top:12px}}
+</style>
+<style>
+.cro-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.cro-top h2{font-size:clamp(34px,4.6vw,60px)}
+.cro-top p{color:var(--mute);margin:0;font-size:17px}
+.jr{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.jr .ln{position:absolute;top:27px;inset-inline:28px;height:2px;background:var(--line)}
+.jr .ln i{position:absolute;inset:0;background:var(--ink);transform-origin:right;transform:scaleX(var(--p,1))}
+html.en .jr .ln i{transform-origin:left}
+.st{position:relative}
+.st .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);margin-bottom:22px;position:relative;z-index:1;transition:background .4s,border-color .4s}
+.st .dot svg{width:24px;height:24px}
+.st.on .dot{background:var(--lime);border-color:var(--lime)}
+.st small{font:600 13px "Inter";color:var(--mute)}
+.st h3{font-size:20px;margin:4px 0 12px}
+.st ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.st li{font-size:15px;color:var(--mute);padding-inline-start:16px;position:relative}
+.st li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+@media(max-width:900px){.cro-top{grid-template-columns:minmax(0,1fr)}.jr{grid-template-columns:minmax(0,1fr);gap:28px}
+.jr .ln{top:28px;bottom:28px;inset-inline:auto;inset-inline-start:27px;width:2px;height:auto}.jr .ln i{transform-origin:top!important;transform:scaleY(var(--p,1))}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}.st .dot{margin:0;grid-row:span 3}}
+</style>
+<section class="band" id="cro"><div class="wrap">
+  <div class="cro-top rv">
+    <div><h2><span class="ar">بنحسّن رحلة العميل، مش بس شكل الثيم</span><span class="en">We improve the customer journey, not just the theme</span></h2></div>
+    <p><span class="ar">CRO يعني نخلّي نسبة أكبر من زوارك يشتروا. بنبدأ بمراجعة متجرك، ونشوف العميل بيقف فين وليه، وبعدين نصلّح كل خطوة في رحلته.</span><span class="en">CRO means turning more of your visitors into buyers. We start by reviewing your store, find where and why shoppers drop off, then fix every step of their journey.</span></p>
+  </div>
+  <div class="jr" id="jr"><div class="ln"><i></i></div></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head rv">
+    <div><h2><span class="ar">متاجر شغالة دلوقتي</span><span class="en">Stores live right now</span></h2></div>
+    <p><span class="ar">عيّنة من أكتر من 60 براند اشتغلنا معاهم. اضغط على أي متجر وجرّبه بنفسك.</span><span class="en">A sample from 60+ brands. Open any store and try it yourself.</span></p>
+  </div>
+  <div class="stk" id="projects"></div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.svc div{padding:32px 28px 36px 0;padding-inline:0 28px;border-bottom:1px solid var(--line)}
+.svc svg{width:26px;height:26px;margin-bottom:22px}
+.svc h3{font-size:20px;margin-bottom:10px}.svc p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.lead2{display:block;color:var(--ink);font:600 clamp(18px,1.6vw,21px)/1.4 var(--h);margin-bottom:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.why>div{padding:28px;border-radius:24px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.why svg{width:28px;height:28px;margin-bottom:10px}
+.why h3{font-size:19px}.why p{margin:0;color:var(--mute);font-size:15px}
+.why .big{grid-column:span 2;background:#0b0b0b;color:#fff;border-color:#0b0b0b;min-height:260px;justify-content:space-between}
+.why .big p{color:#a3a39d;font-size:16px;max-width:28em}
+.why .big b{font:700 clamp(64px,8vw,104px)/.9 "Montserrat";letter-spacing:-.04em;color:var(--lime);direction:ltr;text-align:start;display:block}
+html:not(.en) .why .big b{text-align:right}
+.why .big b small{font-size:.32em;letter-spacing:0;color:#fff;margin-inline-start:10px}
+.why .big h3{font-size:clamp(22px,2.2vw,28px)}
+@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}.why .big{grid-column:auto;min-height:0}}
+</style>
+<section class="band" id="why"><div class="wrap">
+  <div class="head rv"><div><h2><span class="ar">ليه احنا؟</span><span class="en">Why us?</span></h2></div>
+    <p><b class="lead2"><span class="ar">مش بنسلّم ونختفي.</span><span class="en">We don't hand over and disappear.</span></b> <span class="ar">متجرك بيكمل معانا بعد الإطلاق، علشان أي مشكلة تتحل بسرعة وأي فرصة تتحسن.</span><span class="en">Your store stays in our hands after launch, so issues get fixed fast and wins keep coming.</span></p></div>
+  <div class="why">
+    <div class="big rv"><b>3<small><span class="ar">شهور</span><span class="en">months</span></small></b><div><h3><span class="ar">دعم بعد تسليم الموقع</span><span class="en">Support after handover</span></h3><p><span class="ar">3 شهور دعم بعد ما نسلّمك المتجر: أي مشكلة أو تعديل بسيط، احنا معاك.</span><span class="en">Three months of support after we hand over your store: any issue or small change, we've got you.</span></p></div></div>
+    <div class="big rv"><b>24/7</b><div><h3><span class="ar">فريق دعم متاح 24 ساعة</span><span class="en">Support team on 24 hours a day</span></h3><p><span class="ar">فريق الدعم متاح 24 ساعة في اليوم، علشان متجرك بيبيع طول اليوم.</span><span class="en">Our support team is available 24 hours a day, because your store sells around the clock.</span></p></div></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 9 12l4 4 7-8"/><path d="M15 8h5v5"/></svg><h3><span class="ar">متخصصين CRO</span><span class="en">CRO specialists</span></h3><p><span class="ar">كل قرار في التصميم هدفه إن الزائر يشتري.</span><span class="en">Every design decision aims at a sale.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3><span class="ar">كود مخصص وسريع</span><span class="en">Fast custom code</span></h3><p><span class="ar">سكشنز بالكود بدل أبلكيشنز تقيلة تبطّأ المتجر.</span><span class="en">Coded sections instead of heavy apps that slow you down.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><h3><span class="ar">خبرة +60 براند</span><span class="en">60+ brands</span></h3><p><span class="ar">في مصر والخليج وأسواق أجنبية.</span><span class="en">Across Egypt, the Gulf and international markets.</span></p></div>
+    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M9 4v2c0 4-3 7-5 8M6 10c1 2 4 4 7 4"/><path d="m13 20 4-9 4 9M14.5 17h5"/></svg><h3><span class="ar">عربي وإنجليزي</span><span class="en">Arabic &amp; English</span></h3><p><span class="ar">متاجر مظبوطة باللغتين وبالـ RTL.</span><span class="en">Stores that read right in both languages.</span></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="services" style="background:var(--soft)"><div class="wrap">
+  <div class="head rv"><div><h2><span class="ar">كل اللي متجرك محتاجه</span><span class="en">Everything your store needs</span></h2></div></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.steps div{padding:28px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.steps b{display:block;font:700 15px "Montserrat";color:var(--mute);margin-bottom:40px;direction:ltr;text-align:start}
+html:not(.en) .steps b{text-align:right}
+.steps h3{font-size:19px;margin-bottom:8px}.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process"><div class="wrap">
+  <div class="head rv"><div><h2><span class="ar">خطوات واضحة من أول يوم</span><span class="en">A clear path from day one</span></h2></div></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.contact{background:#0b0b0b;color:#fff;border-radius:32px 32px 0 0}
+.contact h2{font-size:clamp(40px,7vw,96px);max-width:12ch}
+html:not(.en) .contact h2{max-width:14ch}
+.contact .lead{color:#a5a59f;font-size:18px;margin:24px 0 48px;max-width:30em}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ch a{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:18px;border:1px solid #262626;text-decoration:none;transition:border-color .3s,background .3s}
+.ch a:hover{border-color:var(--lime);background:#141414}
+.ch svg{width:24px;height:24px;color:var(--lime)}
+.ch small{color:#8d8d87;font-size:13px}.ch strong{font:500 15px "Inter",system-ui;direction:ltr;unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere}
+html:not(.en) .ch strong{text-align:right}
+@media(max-width:900px){.ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ch{grid-template-columns:minmax(0,1fr)}}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(64px,8vw,110px);padding-top:28px;border-top:1px solid #222;color:#8d8d87;font-size:14px}
+.foot .logo{color:#fff}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 class="rv"><span class="ar">يلا نبني متجر يبيع.</span><span class="en">Let's build a store that sells.</span></h2>
+  <p class="lead rv"><span class="ar">ابعتلنا لينك متجرك أو فكرتك، وهنرد عليك بملاحظات على رحلة العميل وعرض سعر واضح.</span><span class="en">Send us your store link or idea and we'll reply with notes on your customer journey and a clear quote.</span></p>
+  <div class="ch rv">
+    <a class="wa" href="https://wa.me/201012511553" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><small><span class="ar">واتساب</span><span class="en">WhatsApp</span></small><strong>+20 101 251 1553</strong></a>
+    <a href="mailto:ahmedarafashopifydev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><small><span class="ar">إيميل</span><span class="en">Email</span></small><strong>ahmedarafashopifydev@gmail.com</strong></a>
+    <a href="https://www.tiktok.com/@kairo.web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9a6.2 6.2 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4Z"/></svg><small>TikTok</small><strong>@kairo.web</strong></a>
+    <a href="https://www.linkedin.com/in/ahmed-arafa-1832a8429" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 8.5h3V21H3V8.5Zm5.5 0h2.9v1.7c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.3 4.2 5.4V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.4 1.7-2.4 3.5V21h-3V8.5Z"/></svg><small>LinkedIn</small><strong>Ahmed Arafa</strong></a>
+  </div>
+  <div class="foot">
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 260 222" aria-hidden="true" style="width:28px;height:24px"><path class="w" d="M0 4Q0 0 4 4L76 86V108L158 222H82Q76 222 72 216L2 116Q0 113 0 108Z"/><path class="g" d="M176 2H252Q260 2 255 9L196 92Q193 96 188 96H112Q105 96 109 89L168 6Q171 2 176 2Z"/><path class="w" d="M106 110H184Q189 110 192 114L258 214Q262 222 254 222H176Q171 222 168 218L102 118Q98 110 106 110Z"/></svg><b>KAIRO</b></a>
+    <span>© 2026 KAIRO WEB · <span class="ar">مطور Shopify</span><span class="en">Shopify development</span></span>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const P=[
+ {n:'LÉV',u:'https://levthevibe.com',h:'levthevibe.com',i:'lev',k:{ar:'أزياء حريمي',en:"Womenswear"},d:{ar:'متجر هادي وأنيق، بإضافة سريعة للسلة، وشحن مجاني بشرط، وكوليكشنز موسمية.',en:'A calm, elegant store with quick add, a free-shipping threshold and seasonal collections.'}},
+ {n:'Eunoia',u:'https://eunoiaeg.com/',h:'eunoiaeg.com',i:'eunoia',k:{ar:'أزياء حريمي',en:"Womenswear"},d:{ar:'هيرو كولاج مصمم بالكود بهوية بناتي مميزة، على ثيم Horizon.',en:'A custom-coded collage hero with a distinct girly identity, on the Horizon theme.'}},
+ {n:'Groomi Studios',u:'https://staygroomi.com/',h:'staygroomi.com',i:'groomi',k:{ar:'ملابس رجالي',en:'Menswear'},d:{ar:'هيرو بعرض الشاشة، وشريط عروض، وتقييمات عملاء، وزرار واتساب ثابت.',en:'A full-bleed hero, an offers bar, customer reviews and a fixed WhatsApp button.'}},
+ {n:'21 Scent',u:'https://21scent.store/',h:'21scent.store',i:'21scent',k:{ar:'برفانات',en:'Fragrances'},d:{ar:'سلايدر سينمائي، وتسوق حسب البراند، وشريط ثقة بيقول أصلي وفيه دفع عند الاستلام.',en:'A cinematic slideshow, shop-by-brand menu and a trust strip for originals and cash on delivery.'}},
+ {n:'Nory',u:'https://noryfeelglowy.com/',h:'noryfeelglowy.com',i:'nory',k:{ar:'عناية بالبشرة',en:'Skincare'},d:{ar:'متجر بلغتين عربي وإنجليزي، فيه باندلز وتقييمات وشارات ثقة.',en:'A bilingual Arabic/English store with bundles, reviews and trust badges.'}},
+ {n:'Pandino Care',u:'https://pandinocare.com/',h:'pandinocare.com',i:'pandino',k:{ar:'منتجات عناية',en:'Body & skin care'},d:{ar:'تصنيفات كتير منظمة، وسلايدر عروض للباندلز، وتاب تقييمات.',en:'Many tidy categories, a bundle offers slideshow and a reviews tab.'}},
+ {n:'Laced',u:'https://laced-cai.myshopify.com/',h:'laced-cai.myshopify.com',i:'laced',k:{ar:'سنيكرز بريميوم',en:'Premium sneakers'},d:{ar:'تسوق حسب البراند، وQuick add وBuy it now، وشات واتساب مباشر.',en:'Shop by brand, Quick add and Buy it now, plus direct WhatsApp chat.'}},
+ {n:'الوطنية بلاست',ne:'Elwatanya Plast',u:'https://www.elwatanya-plast.com/',h:'elwatanya-plast.com',i:'elwatanya',k:{ar:'تغليف · جملة وقطاعي',en:'Packaging · B2B & B2C'},d:{ar:'متجر عربي بالكامل، فيه حاسبة أسعار جملة وعروض أسعار على واتساب.',en:'An Arabic-first store with a wholesale price calculator and WhatsApp quotes.'}},
+ {n:'She Is Everything',u:'https://sheiseverything1.myshopify.com/',h:'sheiseverything1.myshopify.com',i:'she',k:{ar:'فوط بحر',en:'Beach towels'},d:{ar:'هوية وردي ناعمة، وشريط متحرك بالشعارات، وهيرو بعرض الشاشة.',en:'A soft pink identity, a scrolling tagline strip and a full-bleed hero.'}},
+ {n:'Boun2',u:'https://boun2.tn/',h:'boun2.tn',i:'boun2',k:{ar:'ستيكرز للجزم الكورة',en:'Boot stickers'},d:{ar:'صفحة منتج فيها تخصيص كامل: العميل بيختار 10 ستيكرز ويرتبهم بنفسه.',en:'A product page with a full customiser: buyers pick and order ten stickers.'}}
+];
+const S=[
+ {i:'<path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M9 20v-6h6v6"/>',ar:['متجر كامل من الصفر','الإعداد والثيم والمنتجات والدفع والشحن، لحد أول أوردر.'],en:['Full store build','Setup, theme, products, payments and shipping, to the first order.']},
+ {i:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',ar:['سكشنز مخصصة بالكود','سكشنز Liquid تتعدل من المحرر، بدل أبلكيشنز تقيلة وغالية.'],en:['Custom-coded sections','Liquid sections editable in the theme editor, not heavy apps.']},
+ {i:'<path d="M4 17 9 12l4 4 7-8"/><path d="M15 8h5v5"/>',ar:['تحسين رحلة العميل (CRO)','مراجعة المتجر، وصفحة منتج أقوى، وUpsells في السلة، وعناصر ثقة.'],en:['Customer journey & CRO','Store audits, stronger product pages, cart upsells and trust elements.']},
+ {i:'<path d="M4 6h10M9 4v2c0 4-3 7-5 8M6 10c1 2 4 4 7 4"/><path d="m13 20 4-9 4 9M14.5 17h5"/>',ar:['متاجر عربي وإنجليزي','دعم كامل للـ RTL والترجمة للسوق المصري والخليجي.'],en:['Arabic & English','Full RTL and translation for Egyptian and Gulf markets.']},
+ {i:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',ar:['سرعة وموبايل','متجر سريع ومظبوط على الموبايل، لأن أغلب عملائك منه.'],en:['Speed & mobile','Fast and polished on phones, where most buyers shop.']},
+ {i:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-3-3z"/>',ar:['صيانة وتطوير مستمر','تعديلات شهرية، وحل مشاكل، وفيتشرز جديدة.'],en:['Ongoing care','Monthly updates, fixes and new features.']}
+];
+const ST=[
+ {ar:['نفهم البراند ونراجع المتجر','مكالمة عن جمهورك وهدفك، ومراجعة لرحلة العميل الحالية.'],en:['Discover & audit','A call on your audience and goals, plus a review of the current journey.']},
+ {ar:['خطة وتصميم','هيكل الصفحات والشكل قبل أي كود.'],en:['Plan & design','Structure and look agreed before code.']},
+ {ar:['تنفيذ ومراجعة','على متجر تجريبي وانت متابع أول بأول.'],en:['Build & review','On a preview store you follow live.']},
+ {ar:['إطلاق و3 شهور دعم','نطلق المتجر، ونشرحلك تديره إزاي، وفريقنا معاك 3 شهور بعد التسليم.'],en:['Launch + 3 months support','Go live, a walkthrough, and our team with you for 3 months after handover.']}
+];
+const T=(o,k)=>`<span class="ar">${o.ar[k]??o.ar}</span><span class="en">${o.en[k]??o.en}</span>`;
+const LQ={"21scent": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAAwAPu1kqU2ppaOiMAgBMB2JYwC/OCHZRdtHf+RgqppgAP55Prmp3/c5X8oph/d/7p33bE0ShkEskr1wRtcRTH6i6WEscTURNCPY1oxNNIUW5l7Sh4Doks8gB+cboq0IP/QLatA0R5ZrxVXmQ/KIvAAAAA==", "boun2": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JaQAAW+y+enihe5QAAP68n7JZ6iymXZWZTMU2v5tEHZH3tnMtIsiIM49LWeHSGJpSvjWqrc5PIdV8FiOQo0/yss6A04/L83kFGK6D3bNIAAAA", "elwatanya": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAAwAPu1iqU2ppaQiMAgBMB2JZQCsAB9EakdGN5umy6QAAPlyDH3Wb8mYgYvHKfy6+OGuc7DUu8i4POslXu1Y20a3XOXLIobHcRhi86NiaCfIem+/Gnfth3cNvmVGJzBHWy4CS144sUTdRwbGq7oAAAA=", "eunoia": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JQBOgBDwGgPEJI53UXqwAAP3jtfk/0+hXGbcGIztPHOaPwW2mzfOfd6L3ie8kLsvfkzD/VXiFtD03HZZDzlECoY/Ah7KqKNdZAAZ4TfFwxmDdLxG3LVMH7wwVoE+VcHQ/8AAA", "groomi": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAAwAPu1iqk2ppaQiMAgBMB2JZQAAQYsafZJVr1gjgAD+gbKxOQXSkNktbgF76kKI88wBLLpUEtitLZ0uQwwKN+k5CN9FtrpD8zGNSXXgOafiwvlHbimi8lfhVhQAAAA=", "laced": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYAAwAPu1iqk2ppaQiMAgBMB2JZQAAW9VxsBs6bylMr0AA/sYCl8SuN4JYd8Pzxp6san/wIxxy99FKVEKfAFJxylRZO/NmDt6KRWEj1YojTKH4q1qtp9ZWQIvzbZHP3y3EzKTZTZt+6c1i9zR++i6PhkqFDAdgAAA=", "lev": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYAAwAPu1orU6ppiSiMAgBMB2JQBadBDwLv9M0YmKvh8NMbgAA+p/wnn8dYA60u///s+SQZBDJ/mw7rXPcp3LiEwylIWqQ9aGCa054h5AgF+BCi/zMZbcgk/a9bb163xBxbOIBobhnBnQ0Cu3ccS5wtaxlP/IxRgCOAhl9xqFP16AvOZwAhKwA", "nory": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYAAwAPu1kqU2ppaQiMAgBMB2JZACdMoR8eCmroh42u98047oQAAD+j7PpbuwX5vyT0UTXTb4dUeUtLMLalBbHtZFH8MmP09SHmFp6OWewjilqRRThThL+1VN8AKcfCXbvd9e0L4MTJSDYEYe5vjXMBjAB1uTh5AD7gAAA", "pandino": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoYAAwAPu1kqU2ppaOiMAgBMB2JQAALdTdiRE2E1yeAAP3jsEeHfZKKk+Z8Sowfujss+vP5DcGnnFuz+2TvOCErAfRpqNv9u4O2ZtthX3PyZQpMW3//vxNcAeJ7/7O7AAA=", "she": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAAwAPu1iqU2ppaOiMAgBMB2JYgCdMoADTo2VtwTEX6orBoAA/pGpSKqlkBJqZMsH9BFK8rzfIjUcDdprc7BMLlelzaJ5D+U6RLlnifp1ykrVLi+mrsYrpdDyFWgA"};
+const fr=(p,eager)=>`<div class="frame"><div class="bar"><i></i><i></i><i></i><span>${p.h}</span></div><div class="im" style="background-image:url(${LQ[p.i]||''})"><img src="covers/${p.i}.webp" srcset="covers/${p.i}-640.webp 640w, covers/${p.i}.webp 1217w" sizes="(max-width:760px) 92vw, 62vw" alt="${p.ne||p.n}" width="1217" height="584" decoding="async" ${eager?'fetchpriority="high"':'fetchpriority="low"'}></div></div>`;
+const HERO=['eunoia','groomi','21scent','lev','nory'].map(id=>P.find(p=>p.i===id)).filter(Boolean);
+const stg=document.getElementById('stage');
+stg.innerHTML=`<div class="ghost">${fr(HERO[0],true)}</div>`+HERO.map(p=>`<div class="f">${fr(p,true)}</div>`).join('');
+const fs=[...stg.querySelectorAll('.f')];let rot=0;
+const place=()=>{const n=fs.length,mob=innerWidth<=700;fs.forEach((f,j)=>{let k=((j-rot)%n+n)%n;
+  if(mob){/* deck: front card, others peeking above it */f.style.zIndex=n-k;f.style.transform=`translateY(${-k*18}px) scale(${1-k*.06})`;f.style.filter=k?`brightness(${1-k*.06})`:'none';f.style.opacity=k>3?0:1}
+  else{/* fan: centre card, two each side */const s=k>n/2?k-n:k;const a=Math.abs(s);f.style.zIndex=n-a;f.style.opacity=1;
+   f.style.transform=`translateX(${s*30}%) translateY(${a*5}%) scale(${1-a*.15}) rotate(${s*3}deg)`;f.style.filter=a?`brightness(${1-a*.05})`:'none'}})};
+place();addEventListener('resize',place);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{rot=(rot+1)%fs.length;place()},3200);
+/* ---- PORTFOLIO SETTINGS (edited from the KAIRO control panel) ---- */
+const CFG={"order": ["lev", "elwatanya", "groomi", "laced", "eunoia", "boun2", "21scent", "nory", "pandino", "she"], "size": {}, "hide": []};
+/* ------------------------------------------------------------------- */
+const byId=Object.fromEntries(P.map(p=>[p.i,p]));
+const LIST=[...CFG.order.filter(id=>byId[id]),...P.map(p=>p.i).filter(id=>!CFG.order.includes(id))].filter(id=>!CFG.hide.includes(id)).map(id=>byId[id]);
+document.getElementById('projects').innerHTML=LIST.map((p,i)=>`<article class="sc s-${CFG.size[p.i]||'m'}${i%2?' dk':''}" style="--i:${i}"><div class="sc-in"><div class="sc-info"><span class="no">${String(i+1).padStart(2,'0')} / ${String(LIST.length).padStart(2,'0')}</span><div><h3><span class="ar"><bdi>${p.n}</bdi></span><span class="en">${p.ne||p.n}</span></h3><small>${T(p.k)}</small><p>${T(p.d)}</p><a class="go" href="${p.u}" target="_blank" rel="noopener"><i></i><span class="ar">افتح المتجر</span><span class="en">Visit store</span></a></div></div><a class="sc-img" href="${p.u}" target="_blank" rel="noopener" aria-label="${p.ne||p.n}">${fr(p)}</a></div></article>`).join('');
+const ico=s=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+const J=[
+ {i:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ar:['أول زيارة',['هيرو بيوضح بتبيع إيه في ثانية','متجر سريع على الموبايل','العروض والشحن ظاهرين']],en:['First visit',['A hero that says what you sell in a second','Fast on mobile','Offers and shipping up front']]},
+ {i:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',ar:['التصفح',['تقسيم وفلاتر سهلة','بحث سريع','Quick add من كارت المنتج']],en:['Browsing',['Clear categories and filters','Fast search','Quick add from product cards']]},
+ {i:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',ar:['صفحة المنتج',['صور ومقاسات واضحة','تقييمات وشارات ثقة','زرار شراء ثابت على الموبايل']],en:['Product page',['Clear photos and sizing','Reviews and trust badges','Sticky buy button on mobile']]},
+ {i:'<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h10.2L20 8H7"/>',ar:['السلة والدفع',['Upsells وعروض باندل','شريط شحن مجاني','دفع سهل وواضح']],en:['Cart & checkout',['Upsells and bundles','Free-shipping progress bar','Simple, clear payment']]},
+ {i:'<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',ar:['بعد الشراء',['صفحة شكر فيها عرض','طلب تقييم بعد الاستلام','رسايل ترجّع العميل يشتري']],en:['After purchase',['A thank-you page with an offer','Review requests after delivery','Messages that bring buyers back']]}
+];
+document.getElementById('jr').insertAdjacentHTML('beforeend',J.map((s,k)=>`<div class="st rv"><span class="dot">${ico(s.i)}</span><small>0${k+1}</small><h3>${T(s,0)}</h3><ul class="ar">${s.ar[1].map(x=>`<li>${x}</li>`).join('')}</ul><ul class="en">${s.en[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join(''));
+document.getElementById('svc').innerHTML=S.map(s=>`<div class="rv">${ico(s.i)}<h3>${T(s,0)}</h3><p>${T(s,1)}</p></div>`).join('');
+document.getElementById('steps').innerHTML=ST.map((s,i)=>`<div class="rv"><b>0${i+1}</b><h3>${T(s,0)}</h3><p>${T(s,1)}</p></div>`).join('');
+const names=P.map(p=>p.ne||p.n);const tr=document.getElementById('track');
+tr.innerHTML=[...names,...names,...names].map(n=>`<span>${n}</span>`).join('');
+
+/* images: blurred preview first, fade in the real picture */
+document.querySelectorAll('.im img').forEach(i=>{const ok=()=>i.classList.add('ok');if(i.complete&&i.naturalWidth)ok();else{i.addEventListener('load',ok);i.addEventListener('error',ok)}});
+
+/* language */
+const root=document.documentElement,btn=document.getElementById('lang');
+const setLang=l=>{const en=l==='en';root.classList.toggle('en',en);root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';btn.textContent=en?'عربي':'EN';
+ const msg=en?"Hi Ahmed, I saw your portfolio and I'd like to talk about my Shopify store.":'أهلاً أحمد، شفت البورتفوليو بتاعك وعايز أتكلم معاك بخصوص متجر Shopify.';
+ document.querySelectorAll('a.wa').forEach(a=>a.href='https://wa.me/201012511553?text='+encodeURIComponent(msg));
+ try{localStorage.setItem('kw-lang',l)}catch(e){}
+ const LK=document.querySelector('.links');if(LK)LK.scrollLeft=0;if(window.__spy)window.__spy();
+ if(window.ScrollTrigger)ScrollTrigger.refresh();};
+let start='ar';try{start=localStorage.getItem('kw-lang')||'ar'}catch(e){}
+setLang(start);
+btn.addEventListener('click',()=>setLang(root.classList.contains('en')?'ar':'en'));
+
+/* nav + progress (no library needed) */
+const nav=document.getElementById('nav'),prog=document.getElementById('prog');
+const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('on',y>20);prog.style.transform=`scaleX(${m>0?y/m:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* tabs: highlight the section in view */
+const tabs=[...document.querySelectorAll('.links a')];
+function centerTab(a,smooth=true){const L=a.parentElement,r=a.getBoundingClientRect(),q=L.getBoundingClientRect();const span=L.scrollWidth-L.clientWidth;if(span<=0)return;
+ const rtl=getComputedStyle(L).direction==='rtl',lo=rtl?-span:0,hi=rtl?0:span;
+ const t=Math.max(lo,Math.min(hi,L.scrollLeft+(r.left+r.width/2)-(q.left+q.width/2)));L.scrollTo({left:t,behavior:smooth?'smooth':'auto'})}
+let last=null;const spy=()=>{let cur=null;for(const a of tabs){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a}
+ if(cur===last)return;last=cur;tabs.forEach(a=>a.classList.toggle('act',a===cur));
+ if(cur&&innerWidth<=820)centerTab(cur)};
+addEventListener('scroll',spy,{passive:true});spy();
+window.__spy=()=>{last=null;requestAnimationFrame(spy)};
+/* WhatsApp bubble: shows after a moment, hides, then shows again when user scrolls far */
+const fab=document.getElementById('fab');
+setTimeout(()=>fab.classList.add('show'),2500);setTimeout(()=>fab.classList.remove('show'),9000);
+let shown2=false;addEventListener('scroll',()=>{if(!shown2&&scrollY>innerHeight*2.5){shown2=true;fab.classList.add('show');setTimeout(()=>fab.classList.remove('show'),6000)}},{passive:true});
+
+/* motion */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.getElementById('stage');
+if(still||!window.gsap||!window.ScrollTrigger){stage.style.transform='none';}
+else{
+ gsap.registerPlugin(ScrollTrigger);
+ /* hero entrance */
+ const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+ tl.from('.hero h1 .ln>span',{yPercent:110,duration:1.1,stagger:.1})
+   .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.1},'-=.8')
+   .fromTo('.hero h1 em',{'--u':0},{'--u':1,duration:.8,ease:'power2.inOut'},'-=.5')
+   .from('#stage',{y:120,opacity:0,duration:1.3},'-=.9');
+ /* 3D showcase flattens and opens on scroll */
+ gsap.to(stage,{rotateX:0,scale:1,ease:'none',scrollTrigger:{trigger:'.show',start:'top 85%',end:'bottom 70%',scrub:1}});
+ /* reveal on scroll */
+ gsap.utils.toArray('.rv').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ /* project images: clip reveal + inner parallax */
+ /* stacking cards: pure CSS sticky, no scroll-linked transforms (smooth on fast scroll) */
+ /* journey line fills and stages light up */
+ const jr=document.getElementById('jr'),sts=[...jr.querySelectorAll('.st')];
+ jr.style.setProperty('--p',0);
+ ScrollTrigger.create({trigger:jr,start:'top 75%',end:'bottom 55%',scrub:true,onUpdate:s=>{jr.style.setProperty('--p',s.progress.toFixed(3));sts.forEach((el,k)=>el.classList.toggle('on',s.progress>=k/(sts.length-1)-.02))}});
+ /* count up */
+ document.querySelectorAll('.cnt').forEach(c=>{const o={v:0};gsap.to(o,{v:+c.dataset.n,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:c,start:'top 90%'},onUpdate:()=>c.textContent=Math.round(o.v)})});
+ /* ticker: runs on its own, speeds up with scroll velocity */
+ const loop=gsap.to(tr,{xPercent:-33.333,duration:30,ease:'none',repeat:-1});
+ ScrollTrigger.create({onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/300,6);gsap.to(loop,{timeScale:(s.direction<0?-1:1)*(1+v),duration:.2,overwrite:true});gsap.to(loop,{timeScale:s.direction<0?-1:1,duration:1.2,delay:.2})}});
+ /* contact headline grows in */
+ gsap.from('.contact h2',{scale:.92,transformOrigin:'0% 100%',ease:'none',scrollTrigger:{trigger:'.contact',start:'top 90%',end:'top 30%',scrub:1}});
+}
+}
+</script>
+</body>
+</html>
